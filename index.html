@@ -4,285 +4,619 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="google-site-verification" content="zoVGKPiGT5GWCFzCtH-tS3Hz5tXraEjNokcVhhZ-YCE">
+
 <title>Science Cool 6A | Separation of Substances</title>
-<meta name="description" content="Learn sedimentation, decantation, filtration and loading through fun animations and a quiz for Class 6 science.">
+<meta name="description" content="Learn sedimentation, decantation, filtration and loading with interactive science animations and a six-question quiz.">
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:'Trebuchet MS',Arial,sans-serif;
- background:#eef7ff;
- color:#19324d;
+* {
+  box-sizing: border-box;
 }
-header{
- background:linear-gradient(120deg,#092b55,#087eaa);
- color:white;
- text-align:center;
- padding:38px 15px;
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #edf6ff;
+  color: #18334d;
 }
-header h1{font-size:clamp(2rem,5vw,3.2rem);margin:0}
-header p{font-size:1.1rem;margin:10px 0 0}
-nav{
- position:sticky;top:0;z-index:10;
- display:flex;justify-content:center;flex-wrap:wrap;
- gap:8px;padding:12px;background:#fff;
- box-shadow:0 3px 12px #15395b20;
+
+header {
+  text-align: center;
+  color: white;
+  padding: 42px 15px;
+  background: linear-gradient(120deg, #092b55, #087eaa);
 }
-nav a{
- text-decoration:none;color:#075985;font-weight:bold;
- padding:10px 14px;border-radius:20px;
+
+header h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 0 0 10px;
 }
-nav a:hover{background:#dff4ff}
-main{max-width:1050px;margin:auto;padding:20px}
-section{
- background:white;margin:25px 0;padding:25px;
- border-radius:22px;
- box-shadow:0 8px 28px #17466a12;
+
+header p {
+  font-size: 17px;
+  margin: 5px;
 }
-h2{color:#075985;margin-top:0}
-.intro{line-height:1.7;font-size:1.05rem}
-.lab{
- background:linear-gradient(180deg,#eaf8ff,#d9effb);
- border:1px solid #b9dfef;
- border-radius:18px;
- min-height:280px;
- display:flex;align-items:center;justify-content:center;
- overflow:hidden;padding:15px;
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: white;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  box-shadow: 0 3px 12px #00000015;
 }
-.lab svg{width:min(100%,650px);height:auto;overflow:visible}
-.caption{
- text-align:center;color:#47647a;font-weight:bold;
- margin:15px 0 0;
+
+nav a {
+  color: #075985;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 14px;
+  border-radius: 20px;
 }
-.note{
- background:#fff7d9;border-left:5px solid #f2b632;
- padding:13px 16px;border-radius:8px;line-height:1.6;
- margin-top:18px;
+
+nav a:hover {
+  background: #dff4ff;
 }
-button{
- border:0;background:#087eaa;color:white;
- padding:11px 18px;border-radius:22px;
- font-weight:bold;cursor:pointer;font-size:1rem;
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 20px;
 }
-button:hover{background:#075985}
-.controls{text-align:center;margin-top:15px}
-@keyframes sink{
- from{transform:translateY(-75px)}
- to{transform:translateY(0)}
+
+section {
+  background: white;
+  padding: 25px;
+  margin: 25px 0;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #123c5c12;
 }
-@keyframes pour{
- 0%{opacity:0;stroke-dashoffset:150}
- 15%{opacity:1}
- 100%{opacity:1;stroke-dashoffset:0}
+
+h2 {
+  color: #075985;
+  margin-top: 0;
 }
-@keyframes drop{
- 0%{transform:translateY(-45px);opacity:0}
- 20%{opacity:1}
- 85%{opacity:1}
- 100%{transform:translateY(85px);opacity:0}
+
+.intro {
+  line-height: 1.75;
+  font-size: 17px;
 }
-@keyframes swirl{
- from{transform:rotate(0deg)}
- to{transform:rotate(360deg)}
+
+.lab {
+  background: linear-gradient(#eaf8ff, #d9effb);
+  border: 1px solid #b9dfef;
+  border-radius: 18px;
+  padding: 15px;
+  overflow: hidden;
 }
-@keyframes clump{
- 0%{transform:scale(.7);opacity:.4}
- 100%{transform:scale(1.5);opacity:1}
+
+.lab svg {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  margin: auto;
 }
-@keyframes wave{
- 0%,100%{transform:translateX(-5px)}
- 50%{transform:translateX(5px)}
+
+.caption {
+  text-align: center;
+  color: #47647a;
+  font-weight: bold;
+  margin: 14px 0;
 }
-@keyframes rise{
- 0%{transform:translateY(25px);opacity:.2}
- 100%{transform:translateY(-15px);opacity:1}
+
+.note {
+  background: #fff7dc;
+  border-left: 5px solid #e8ae27;
+  padding: 14px;
+  border-radius: 8px;
+  line-height: 1.6;
+  margin-top: 18px;
 }
-.sinking{animation:sink 3s ease-in forwards}
-.pouring{
- stroke-dasharray:150;
- animation:pour 3s ease-in-out infinite;
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 17px 0;
 }
-.dropping{animation:drop 2s ease-in infinite}
-.clumping{transform-box:fill-box;transform-origin:center;animation:clump 2s ease-in-out infinite alternate}
-.swirling{transform-box:fill-box;transform-origin:center;animation:swirl 7s linear infinite}
-.wavy{animation:wave 3s ease-in-out infinite}
-.rising{animation:rise 2s ease-in-out infinite alternate}
-.quiz-question{
- padding:16px;background:#f2f9ff;
- border-radius:13px;margin:15px 0;
+
+button {
+  border: 0;
+  padding: 12px 21px;
+  border-radius: 25px;
+  background: #087eaa;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
 }
-.quiz-question p{font-weight:bold}
-.quiz-question label{display:block;padding:7px;cursor:pointer}
-#result{font-size:1.2rem;font-weight:bold;margin-top:15px}
-footer{text-align:center;padding:25px;color:#547087}
+
+button:hover {
+  background: #075985;
+}
+
+button.reset {
+  background: #52677b;
+}
+
+button.reset:hover {
+  background: #34495e;
+}
+
+.animation-status {
+  text-align: center;
+  color: #087eaa;
+  font-weight: bold;
+  min-height: 22px;
+}
+
+/* ANIMATION 1: SEDIMENTATION */
+
+.particle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.playing .particle {
+  animation: settle 3s ease-in forwards;
+}
+
+@keyframes settle {
+  0% { transform: translateY(-65px); }
+  100% { transform: translateY(0); }
+}
+
+/* ANIMATION 2: DECANTATION */
+
+.pour-stream {
+  opacity: 0;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+}
+
+.playing .pour-stream {
+  animation: pourWater 3s ease-in-out forwards;
+}
+
+@keyframes pourWater {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 180;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+.playing .receiving-water {
+  animation: fillGlass 3s ease-in-out forwards;
+}
+
+@keyframes fillGlass {
+  from { transform: translateY(45px); }
+  to { transform: translateY(0); }
+}
+
+/* ANIMATION 3: FILTRATION */
+
+.drop {
+  opacity: 0;
+}
+
+.playing .drop {
+  animation: fallingDrop 1.5s ease-in infinite;
+}
+
+.playing .drop:nth-child(2) {
+  animation-delay: .5s;
+}
+
+.playing .drop:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes fallingDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+}
+
+/* ANIMATION 4: LOADING */
+
+.clump {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.playing .clump {
+  animation: formClump 2s ease-in-out forwards;
+}
+
+@keyframes formClump {
+  0% { transform: scale(.55); }
+  100% { transform: scale(1.35); }
+}
+
+/* QUIZ */
+
+.quiz-question {
+  background: #f2f8ff;
+  border: 1px solid #d5e9f7;
+  border-radius: 14px;
+  padding: 17px;
+  margin: 16px 0;
+}
+
+.quiz-question p {
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.quiz-question label {
+  display: block;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.quiz-question label:hover {
+  background: #e4f3ff;
+}
+
+.quiz-question label.correct-answer {
+  background: #d9f8e5;
+  border-color: #26a269;
+  color: #14532d;
+}
+
+.quiz-question label.wrong-answer {
+  background: #ffe2e2;
+  border-color: #dc5555;
+  color: #8b1e1e;
+}
+
+.feedback {
+  display: none;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 9px;
+  line-height: 1.5;
+}
+
+.feedback.show {
+  display: block;
+}
+
+.feedback.good {
+  background: #e0f7e9;
+  color: #14532d;
+}
+
+.feedback.bad {
+  background: #fff0df;
+  color: #854d0e;
+}
+
+#result {
+  display: none;
+  text-align: center;
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 14px;
+  background: #e3f4ff;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #526d83;
+}
 </style>
 </head>
 
 <body>
 
 <header>
- <h1>🔬 Science Cool 6A</h1>
- <p>Explore • Experiment • Learn!</p>
- <p>Chapter: Separation of Substances</p>
+  <h1>🔬 Science Cool 6A</h1>
+  <p>Explore • Experiment • Learn!</p>
+  <p>Chapter: Separation of Substances</p>
 </header>
 
 <nav>
- <a href="#sedimentation">Sedimentation</a>
- <a href="#decantation">Decantation</a>
- <a href="#filtration">Filtration</a>
- <a href="#loading">Loading</a>
- <a href="#quiz">Quiz</a>
+  <a href="#sedimentation">Sedimentation</a>
+  <a href="#decantation">Decantation</a>
+  <a href="#filtration">Filtration</a>
+  <a href="#loading">Loading</a>
+  <a href="#quiz">Quiz</a>
 </nav>
 
 <main>
 
-<!-- 1 SEDIMENTATION -->
+<!-- 1. SEDIMENTATION -->
+
 <section id="sedimentation">
 <h2>1. Sedimentation</h2>
+
 <p class="intro">
-Sedimentation is the process in which heavier, insoluble particles
-settle down at the bottom of a liquid when the mixture is left undisturbed.
+Sedimentation is the process in which heavier, insoluble particles settle
+at the bottom of a liquid when the mixture is left undisturbed.
 For example, mud settles at the bottom when muddy water is kept still.
 </p>
 
-<div class="lab">
-<svg viewBox="0 0 600 300" role="img" aria-label="Muddy water settling in a glass beaker">
+<div class="lab" id="lab-sedimentation">
+<svg viewBox="0 0 600 310" role="img" aria-label="Mud particles settling in a beaker">
+
 <defs>
- <linearGradient id="glass1" x1="0" x2="1">
-  <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
-  <stop offset=".5" stop-color="#bdefff" stop-opacity=".15"/>
-  <stop offset="1" stop-color="#fff" stop-opacity=".7"/>
- </linearGradient>
- <linearGradient id="mudwater" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0" stop-color="#b9d8a2" stop-opacity=".8"/>
-  <stop offset="1" stop-color="#8caa6b" stop-opacity=".55"/>
- </linearGradient>
- <clipPath id="beakerClip">
-  <path d="M190 55 L410 55 L390 260 Q300 280 210 260 Z"/>
- </clipPath>
+  <linearGradient id="glassSed" x1="0" x2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".7"/>
+    <stop offset=".5" stop-color="#bdefff" stop-opacity=".15"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".7"/>
+  </linearGradient>
+
+  <linearGradient id="mudWater" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b9d8a2"/>
+    <stop offset="1" stop-color="#8caa6b"/>
+  </linearGradient>
+
+  <clipPath id="sedClip">
+    <path d="M190 65 L410 65 L390 260 Q300 280 210 260 Z"/>
+  </clipPath>
 </defs>
 
-<text x="300" y="28" text-anchor="middle" font-size="17" fill="#244a63" font-weight="bold">Muddy water left undisturbed</text>
-<path d="M190 55 L410 55 L390 260 Q300 280 210 260 Z" fill="url(#glass1)" stroke="#5b9bb9" stroke-width="5"/>
-<g clip-path="url(#beakerClip)">
- <rect x="190" y="105" width="220" height="180" fill="url(#mudwater)"/>
- <path d="M190 110 Q240 100 300 110 T410 110" fill="none" stroke="#d9f5c9" stroke-width="4"/>
- <g fill="#755c37">
-  <circle class="sinking" cx="225" cy="110" r="5"/>
-  <circle class="sinking" cx="270" cy="85" r="4" style="animation-delay:.3s"/>
-  <circle class="sinking" cx="320" cy="105" r="6" style="animation-delay:.7s"/>
-  <circle class="sinking" cx="365" cy="90" r="4" style="animation-delay:1s"/>
-  <circle class="sinking" cx="250" cy="130" r="3" style="animation-delay:1.3s"/>
-  <circle class="sinking" cx="340" cy="125" r="4" style="animation-delay:1.5s"/>
-  <circle class="sinking" cx="290" cy="145" r="5" style="animation-delay:1.8s"/>
- </g>
- <path d="M205 239 Q300 225 395 239 L390 280 L210 280Z" fill="#80603c"/>
- <g fill="#513c26">
-  <circle cx="235" cy="245" r="6"/><circle cx="260" cy="239" r="5"/>
-  <circle cx="286" cy="250" r="7"/><circle cx="315" cy="241" r="5"/>
-  <circle cx="345" cy="249" r="6"/><circle cx="370" cy="240" r="5"/>
- </g>
+<text x="300" y="30" text-anchor="middle" font-size="18" fill="#244a63" font-weight="bold">
+  Muddy water
+</text>
+
+<path d="M190 65 L410 65 L390 260 Q300 280 210 260 Z"
+ fill="url(#glassSed)" stroke="#5598b6" stroke-width="5"/>
+
+<g clip-path="url(#sedClip)">
+  <rect x="190" y="105" width="220" height="180" fill="url(#mudWater)"/>
+
+  <path d="M190 110 Q240 100 300 110 T410 110"
+    fill="none" stroke="#e4f7d5" stroke-width="4"/>
+
+  <g fill="#765735">
+    <circle class="particle" cx="225" cy="110" r="6"/>
+    <circle class="particle" cx="270" cy="85" r="5"/>
+    <circle class="particle" cx="320" cy="105" r="7"/>
+    <circle class="particle" cx="365" cy="90" r="5"/>
+    <circle class="particle" cx="250" cy="130" r="4"/>
+    <circle class="particle" cx="340" cy="125" r="5"/>
+    <circle class="particle" cx="290" cy="145" r="6"/>
+  </g>
+
+  <path d="M205 239 Q300 225 395 239 L390 280 L210 280Z" fill="#80603c"/>
+
+  <g fill="#513c26">
+    <circle cx="235" cy="245" r="6"/>
+    <circle cx="260" cy="239" r="5"/>
+    <circle cx="286" cy="250" r="7"/>
+    <circle cx="315" cy="241" r="5"/>
+    <circle cx="345" cy="249" r="6"/>
+    <circle cx="370" cy="240" r="5"/>
+  </g>
 </g>
-<path d="M175 75 L175 245" stroke="#6da6c0" stroke-width="3" opacity=".5"/>
-<path d="M425 75 L425 245" stroke="#6da6c0" stroke-width="3" opacity=".5"/>
-<text x="300" y="291" text-anchor="middle" font-size="14" fill="#674c2f" font-weight="bold">Settled mud (sediment)</text>
-<text x="300" y="78" text-anchor="middle" font-size="13" fill="#345d38">Water becomes clearer</text>
+
+<text x="300" y="296" text-anchor="middle" font-size="14"
+ fill="#674c2f" font-weight="bold">
+  Sediment collects at the bottom
+</text>
 </svg>
 </div>
-<p class="caption">Watch the heavier mud particles settle to the bottom!</p>
-<div class="note"><b>Remember:</b> The solid that settles at the bottom is called sediment.</div>
+
+<div class="controls">
+  <button onclick="playAnimation('sedimentation')">▶ Play Animation</button>
+  <button class="reset" onclick="resetAnimation('sedimentation')">↺ Reset Animation</button>
+</div>
+
+<div class="animation-status" id="status-sedimentation">
+  Press Play Animation to watch the particles settle.
+</div>
+
+<p class="caption">Heavier mud particles settle at the bottom of the beaker.</p>
+
+<div class="note">
+<b>Remember:</b> The solid that settles at the bottom is called sediment.
+</div>
 </section>
 
-<!-- 2 DECANTATION -->
+
+<!-- 2. DECANTATION -->
+
 <section id="decantation">
 <h2>2. Decantation</h2>
+
 <p class="intro">
-Decantation is the process of carefully pouring the clear liquid
-into another container without disturbing the sediment at the bottom.
+Decantation is the process of carefully pouring the clear liquid into
+another container without disturbing the sediment at the bottom.
 It is usually done after sedimentation.
 </p>
 
-<div class="lab">
-<svg viewBox="0 0 600 300" role="img" aria-label="Pouring clear water from one beaker to another">
-<defs>
- <linearGradient id="water2" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0" stop-color="#8ee2fa" stop-opacity=".8"/>
-  <stop offset="1" stop-color="#249bc9" stop-opacity=".7"/>
- </linearGradient>
-</defs>
-<text x="155" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#244a63">Before</text>
-<text x="455" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#244a63">After</text>
+<div class="lab" id="lab-decantation">
+<svg viewBox="0 0 600 310" role="img" aria-label="Decantation pouring clear water into another beaker">
 
-<!-- First beaker -->
-<path d="M75 75 L235 75 L220 245 Q155 260 90 245Z" fill="#d9f4ff" fill-opacity=".35" stroke="#5598b6" stroke-width="5"/>
-<path d="M83 125 L227 125 L216 238 Q155 250 94 238Z" fill="url(#water2)"/>
+<defs>
+  <linearGradient id="waterDec" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#a9eaff"/>
+    <stop offset="1" stop-color="#249bc9"/>
+  </linearGradient>
+</defs>
+
+<text x="150" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#244a63">
+  Original beaker
+</text>
+
+<text x="455" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#244a63">
+  Receiving beaker
+</text>
+
+<!-- Original beaker -->
+<path d="M75 75 L235 75 L220 245 Q155 260 90 245Z"
+ fill="#d9f4ff" fill-opacity=".4" stroke="#5598b6" stroke-width="5"/>
+
+<path d="M83 125 L227 125 L216 238 Q155 250 94 238Z" fill="url(#waterDec)"/>
+
 <path d="M90 230 Q155 215 220 230 L216 245 Q155 260 94 245Z" fill="#80603c"/>
+
 <g fill="#4b3928">
- <circle cx="115" cy="235" r="5"/><circle cx="145" cy="229" r="5"/>
- <circle cx="175" cy="237" r="6"/><circle cx="202" cy="230" r="4"/>
+  <circle cx="115" cy="235" r="5"/>
+  <circle cx="145" cy="229" r="5"/>
+  <circle cx="175" cy="237" r="6"/>
+  <circle cx="202" cy="230" r="4"/>
 </g>
 
-<!-- Pouring stream -->
-<path d="M224 90 Q310 35 370 112" fill="none" stroke="#39b9e5" stroke-width="13" stroke-linecap="round" class="pouring"/>
-<path d="M224 90 Q310 35 370 112" fill="none" stroke="#d8faff" stroke-width="4" stroke-linecap="round" class="pouring" style="animation-delay:.3s"/>
+<!-- Pouring water -->
+<path class="pour-stream" d="M225 90 Q310 35 370 112"
+ fill="none" stroke="#32b9e5" stroke-width="13" stroke-linecap="round"/>
+
+<path class="pour-stream" d="M225 90 Q310 35 370 112"
+ fill="none" stroke="#e2faff" stroke-width="4" stroke-linecap="round"/>
 
 <!-- Receiving beaker -->
-<path d="M380 100 L535 100 L520 245 Q457 260 395 245Z" fill="#d9f4ff" fill-opacity=".4" stroke="#5598b6" stroke-width="5"/>
-<path class="wavy" d="M390 175 Q430 165 465 175 T525 175 L518 240 Q457 255 397 240Z" fill="url(#water2)"/>
-<path d="M390 175 Q430 165 465 175 T525 175" fill="none" stroke="#e2fbff" stroke-width="4"/>
-<text x="457" y="278" text-anchor="middle" fill="#176a91" font-size="14" font-weight="bold">Clear water</text>
-<text x="155" y="278" text-anchor="middle" fill="#674c2f" font-size="14" font-weight="bold">Sediment remains</text>
+<path d="M380 100 L535 100 L520 245 Q457 260 395 245Z"
+ fill="#d9f4ff" fill-opacity=".4" stroke="#5598b6" stroke-width="5"/>
+
+<g class="receiving-water">
+  <path d="M390 175 Q430 165 465 175 T525 175 L518 240 Q457 255 397 240Z"
+   fill="url(#waterDec)"/>
+  <path d="M390 175 Q430 165 465 175 T525 175"
+   fill="none" stroke="#e2fbff" stroke-width="4"/>
+</g>
+
+<text x="457" y="280" text-anchor="middle" fill="#176a91"
+ font-size="14" font-weight="bold">Clear water</text>
+
+<text x="155" y="280" text-anchor="middle" fill="#674c2f"
+ font-size="14" font-weight="bold">Mud stays behind</text>
+
 </svg>
 </div>
-<p class="caption">Clear water is poured carefully, leaving the mud behind.</p>
-<div class="note"><b>Remember:</b> Sedimentation and decantation are often used together.</div>
+
+<div class="controls">
+  <button onclick="playAnimation('decantation')">▶ Play Animation</button>
+  <button class="reset" onclick="resetAnimation('decantation')">↺ Reset Animation</button>
+</div>
+
+<div class="animation-status" id="status-decantation">
+  Press Play Animation to pour the clear water.
+</div>
+
+<p class="caption">Clear water is poured carefully into another container.</p>
+
+<div class="note">
+<b>Remember:</b> Sedimentation and decantation are often used together.
+</div>
 </section>
 
-<!-- 3 FILTRATION -->
+
+<!-- 3. FILTRATION -->
+
 <section id="filtration">
 <h2>3. Filtration</h2>
+
 <p class="intro">
 Filtration is the process of separating insoluble solids from a liquid
 using a filter. The solid stays on the filter paper, while the liquid
 passes through it.
 </p>
 
-<div class="lab">
-<svg viewBox="0 0 600 320" role="img" aria-label="Filtration using a funnel and filter paper">
+<div class="lab" id="lab-filtration">
+<svg viewBox="0 0 600 340" role="img" aria-label="Filtration using a funnel and filter paper">
+
 <defs>
- <linearGradient id="water3" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0" stop-color="#a7e9ff"/>
-  <stop offset="1" stop-color="#28a9d7"/>
- </linearGradient>
+  <linearGradient id="waterFilter" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#a7e9ff"/>
+    <stop offset="1" stop-color="#28a9d7"/>
+  </linearGradient>
 </defs>
-<text x="300" y="25" text-anchor="middle" font-size="17" font-weight="bold" fill="#244a63">Separating mud from water</text>
+
+<text x="300" y="25" text-anchor="middle" font-size="17"
+ font-weight="bold" fill="#244a63">
+  Filtration experiment
+</text>
 
 <!-- Funnel -->
-<path d="M150 65 L450 65 L340 200 L260 200 Z" fill="#e6f8ff" fill-opacity=".7" stroke="#568da8" stroke-width="5"/>
-<path d="M175 70 L425 70 L335 180 L265 180Z" fill="#fff" stroke="#9bbdca" stroke-width="3"/>
+<path d="M150 65 L450 65 L340 200 L260 200Z"
+ fill="#e6f8ff" fill-opacity=".7" stroke="#568da8" stroke-width="5"/>
+
 <!-- Filter paper -->
-<path d="M175 70 L300 190 L425 70" fill="none" stroke="#d5c7a5" stroke-width="5"/>
-<!-- Mud on paper -->
-<path d="M245 105 Q300 90 355 105 L325 145 Q300 155 275 145Z" fill="#92724a"/>
+<path d="M175 70 L300 190 L425 70"
+ fill="#fff" stroke="#d5c7a5" stroke-width="5"/>
+
+<!-- Residue -->
+<path d="M245 105 Q300 90 355 105 L325 145 Q300 155 275 145Z"
+ fill="#92724a"/>
+
 <g fill="#59452f">
- <circle cx="275" cy="112" r="5"/><circle cx="302" cy="125" r="6"/>
- <circle cx="327" cy="110" r="4"/><circle cx="292" cy="140" r="4"/>
+  <circle cx="275" cy="112" r="5"/>
+  <circle cx="302" cy="125" r="6"/>
+  <circle cx="327" cy="110" r="4"/>
+  <circle cx="292" cy="140" r="4"/>
 </g>
+
+<text x="300" y="163" text-anchor="middle" font-size="13"
+ fill="#ffffff" font-weight="bold">Residue</text>
+
 <!-- Funnel stem -->
-<path d="M260 190 L260 240 L340 240 L340 190" fill="#d8f5ff" fill-opacity=".5" stroke="#568da8" stroke-width="4"/>
-<path d="M300 240 L300 255" stroke="#2aa8d8" stroke-width="7" stroke-linecap="round"/>
-<circle class="dropping" cx="300" cy="260" r="5" fill="#25a9d8"/>
-<circle class="dropping" cx="300" cy="260" r="5" fill="#25a9d8" style="animation-delay:.7s"/>
-<!-- Beaker -->
-<path d="M210 265 L390 265 L378 310 L222 310Z" fill="#e5f8ff" fill-opacity=".4" stroke="#568da8" stroke-width="4"/>
-<path d="M218 290 L382 290 L378 307 L222 307Z" fill="url(#water3)"/>
-<text x="300" y="304" text-anchor="middle" font-size="12" fill="#075985" font-weight="bold">Filtrate</text>
-<text x="300" y="170" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">Residue</text>
+<path d="M260 190 L260 240 L340 240 L340 190"
+ fill="#d8f5ff" fill-opacity=".5" stroke="#568da8" stroke-width="4"/>
+
+<!-- Water drops -->
+<g fill="#25a9d8">
+  <circle class="drop" cx="280" cy="250" r="5"/>
+  <circle class="drop" cx="300" cy="250" r="5"/>
+  <circle class="drop" cx="320" cy="250" r="5"/>
+</g>
+
+<!-- Receiving beaker -->
+<path d="M210 270 L390 270 L378 325 L222 325Z"
+ fill="#e5f8ff" fill-opacity=".4" stroke="#568da8" stroke-width="4"/>
+
+<path d="M218 295 L382 295 L378 322 L222 322Z" fill="url(#waterFilter)"/>
+
+<text x="300" y="316" text-anchor="middle" font-size="12"
+ fill="#075985" font-weight="bold">Filtrate</text>
+
 </svg>
 </div>
+
+<div class="controls">
+  <button onclick="playAnimation('filtration')">▶ Play Animation</button>
+  <button class="reset" onclick="resetAnimation('filtration')">↺ Reset Animation</button>
+</div>
+
+<div class="animation-status" id="status-filtration">
+  Press Play Animation to watch water pass through the filter.
+</div>
+
 <p class="caption">Water passes through the filter paper, while mud remains behind.</p>
+
 <div class="note">
 <b>Two important words:</b><br>
 Residue – the solid left behind on the filter paper.<br>
@@ -290,111 +624,179 @@ Filtrate – the liquid that passes through the filter paper.
 </div>
 </section>
 
-<!-- 4 LOADING -->
+
+<!-- 4. LOADING -->
+
 <section id="loading">
 <h2>4. Loading</h2>
+
 <p class="intro">
 Loading is a process used to make very fine suspended particles settle
 faster. A substance such as alum is added to water. The tiny particles
 join together into larger, heavier clumps and settle down.
 </p>
 
-<div class="lab">
-<svg viewBox="0 0 600 310" role="img" aria-label="Alum helps tiny suspended particles form larger clumps">
-<defs>
- <linearGradient id="water4" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0" stop-color="#b8e7d5" stop-opacity=".8"/>
-  <stop offset="1" stop-color="#8ecbb9" stop-opacity=".7"/>
- </linearGradient>
-</defs>
-<text x="150" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#244a63">Before alum</text>
-<text x="450" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#244a63">After alum</text>
+<div class="lab" id="lab-loading">
+<svg viewBox="0 0 600 320" role="img" aria-label="Alum helps suspended particles form larger clumps">
 
-<!-- Before beaker -->
-<path d="M65 65 L235 65 L220 265 Q150 280 80 265Z" fill="#d9f4ff" fill-opacity=".35" stroke="#5598b6" stroke-width="5"/>
-<path d="M75 115 L225 115 L215 258 Q150 270 85 258Z" fill="url(#water4)"/>
+<defs>
+  <linearGradient id="waterLoad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b8e7d5"/>
+    <stop offset="1" stop-color="#8ecbb9"/>
+  </linearGradient>
+</defs>
+
+<text x="150" y="25" text-anchor="middle" font-size="16"
+ font-weight="bold" fill="#244a63">Before alum</text>
+
+<text x="450" y="25" text-anchor="middle" font-size="16"
+ font-weight="bold" fill="#244a63">After alum</text>
+
+<!-- Before -->
+<path d="M65 65 L235 65 L220 265 Q150 280 80 265Z"
+ fill="#d9f4ff" fill-opacity=".35" stroke="#5598b6" stroke-width="5"/>
+
+<path d="M75 115 L225 115 L215 258 Q150 270 85 258Z" fill="url(#waterLoad)"/>
+
 <g fill="#786044">
- <circle cx="100" cy="135" r="4"/><circle cx="145" cy="155" r="4"/>
- <circle cx="190" cy="130" r="4"/><circle cx="120" cy="195" r="4"/>
- <circle cx="175" cy="210" r="4"/><circle cx="205" cy="175" r="4"/>
- <circle cx="145" cy="235" r="4"/><circle cx="95" cy="220" r="4"/>
+  <circle cx="100" cy="135" r="4"/>
+  <circle cx="145" cy="155" r="4"/>
+  <circle cx="190" cy="130" r="4"/>
+  <circle cx="120" cy="195" r="4"/>
+  <circle cx="175" cy="210" r="4"/>
+  <circle cx="205" cy="175" r="4"/>
+  <circle cx="145" cy="235" r="4"/>
+  <circle cx="95" cy="220" r="4"/>
 </g>
 
 <!-- Alum crystal -->
-<path d="M290 50 L310 35 L330 50 L325 78 L295 78Z" fill="#fff" stroke="#77a8c2" stroke-width="3"/>
-<text x="310" y="95" text-anchor="middle" font-size="13" fill="#176a91" font-weight="bold">Alum</text>
-<path d="M310 105 L310 125" stroke="#7cacc2" stroke-width="3" stroke-dasharray="4 4"/>
+<path d="M290 50 L310 35 L330 50 L325 78 L295 78Z"
+ fill="#ffffff" stroke="#77a8c2" stroke-width="3"/>
 
-<!-- After beaker -->
-<path d="M365 65 L535 65 L520 265 Q450 280 380 265Z" fill="#d9f4ff" fill-opacity=".35" stroke="#5598b6" stroke-width="5"/>
-<path d="M375 115 L525 115 L515 258 Q450 270 385 258Z" fill="#b6e9dc" fill-opacity=".8"/>
+<text x="310" y="95" text-anchor="middle" font-size="13"
+ fill="#176a91" font-weight="bold">Alum</text>
+
+<path d="M310 105 L310 125" stroke="#7cacc2"
+ stroke-width="3" stroke-dasharray="4 4"/>
+
+<!-- After -->
+<path d="M365 65 L535 65 L520 265 Q450 280 380 265Z"
+ fill="#d9f4ff" fill-opacity=".35" stroke="#5598b6" stroke-width="5"/>
+
+<path d="M375 115 L525 115 L515 258 Q450 270 385 258Z"
+ fill="#b6e9dc"/>
+
 <g fill="#786044">
- <circle class="clumping" cx="410" cy="145" r="10"/>
- <circle class="clumping" cx="465" cy="170" r="13" style="animation-delay:.3s"/>
- <circle class="clumping" cx="495" cy="130" r="8" style="animation-delay:.6s"/>
- <circle class="clumping" cx="430" cy="205" r="14" style="animation-delay:.9s"/>
+  <circle class="clump" cx="410" cy="145" r="10"/>
+  <circle class="clump" cx="465" cy="170" r="13"/>
+  <circle class="clump" cx="495" cy="130" r="8"/>
+  <circle class="clump" cx="430" cy="205" r="14"/>
 </g>
-<path d="M380 246 Q450 235 520 246 L515 265 Q450 280 385 265Z" fill="#80603c"/>
-<text x="450" y="300" text-anchor="middle" font-size="13" fill="#674c2f" font-weight="bold">Heavier clumps settle</text>
+
+<path d="M380 246 Q450 235 520 246 L515 265 Q450 280 385 265Z"
+ fill="#80603c"/>
+
+<text x="450" y="300" text-anchor="middle" font-size="13"
+ fill="#674c2f" font-weight="bold">Heavier clumps settle</text>
+
 </svg>
-</div>
-<p class="caption">Alum helps tiny suspended particles join together and settle faster.</p>
-<div class="note"><b>Remember:</b> Loading makes fine particles heavier so they settle more quickly. Alum is commonly used for this purpose.</div>
-</section>
-
-<!-- QUIZ -->
-<section id="quiz">
-<h2>5. Test Your Knowledge! 🧠</h2>
-<p class="intro">Answer all six questions and see how much you have learned.</p>
-
-<form id="quizForm">
-
-<div class="quiz-question">
-<p>1. What is the process of heavier particles settling at the bottom called?</p>
-<label><input type="radio" name="q1" value="a"> Filtration</label>
-<label><input type="radio" name="q1" value="b"> Sedimentation</label>
-<label><input type="radio" name="q1" value="c"> Loading</label>
-</div>
-
-<div class="quiz-question">
-<p>2. What is the clear liquid poured off during decantation?</p>
-<label><input type="radio" name="q2" value="a"> The sediment</label>
-<label><input type="radio" name="q2" value="b"> The residue</label>
-<label><input type="radio" name="q2" value="c"> The liquid above the sediment</label>
-</div>
-
-<div class="quiz-question">
-<p>3. Which equipment is commonly used for filtration?</p>
-<label><input type="radio" name="q3" value="a"> Filter paper and funnel</label>
-<label><input type="radio" name="q3" value="b"> Magnet</label>
-<label><input type="radio" name="q3" value="c"> Thermometer</label>
-</div>
-
-<div class="quiz-question">
-<p>4. What is the solid left on filter paper called?</p>
-<label><input type="radio" name="q4" value="a"> Filtrate</label>
-<label><input type="radio" name="q4" value="b"> Residue</label>
-<label><input type="radio" name="q4" value="c"> Solution</label>
-</div>
-
-<div class="quiz-question">
-<p>5. Which substance is commonly used for loading?</p>
-<label><input type="radio" name="q5" value="a"> Sugar</label>
-<label><input type="radio" name="q5" value="b"> Salt</label>
-<label><input type="radio" name="q5" value="c"> Alum</label>
-</div>
-
-<div class="quiz-question">
-<p>6. Which process is usually performed after sedimentation to separate clear water?</p>
-<label><input type="radio" name="q6" value="a"> Decantation</label>
-<label><input type="radio" name="q6" value="b"> Loading</label>
-<label><input type="radio" name="q6" value="c"> Evaporation</label>
 </div>
 
 <div class="controls">
-<button type="button" onclick="checkQuiz()">Submit Answers</button>
-<button type="reset" onclick="resetQuiz()">Try Again</button>
+  <button onclick="playAnimation('loading')">▶ Play Animation</button>
+  <button class="reset" onclick="resetAnimation('loading')">↺ Reset Animation</button>
 </div>
+
+<div class="animation-status" id="status-loading">
+  Press Play Animation to see how alum helps particles clump together.
+</div>
+
+<p class="caption">Alum helps tiny suspended particles join together into larger clumps.</p>
+
+<div class="note">
+<b>Remember:</b> Loading makes fine particles heavier so they settle more quickly.
+Alum is commonly used for this purpose.
+</div>
+</section>
+
+
+<!-- 5. QUIZ -->
+
+<section id="quiz">
+<h2>5. Test Your Knowledge! 🧠</h2>
+
+<p class="intro">
+Answer all six questions. After submitting, you will see which answers
+are correct, which are wrong, and why.
+</p>
+
+<form id="quizForm">
+
+<div class="quiz-question" data-question="q1">
+<p>1. What is the process of heavier particles settling at the bottom called?</p>
+
+<label><input type="radio" name="q1" value="a"> Filtration</label>
+<label><input type="radio" name="q1" value="b"> Sedimentation</label>
+<label><input type="radio" name="q1" value="c"> Loading</label>
+
+<div class="feedback" id="feedback-q1"></div>
+</div>
+
+<div class="quiz-question" data-question="q2">
+<p>2. What is poured off during decantation?</p>
+
+<label><input type="radio" name="q2" value="a"> The sediment</label>
+<label><input type="radio" name="q2" value="b"> The residue</label>
+<label><input type="radio" name="q2" value="c"> The clear liquid above the sediment</label>
+
+<div class="feedback" id="feedback-q2"></div>
+</div>
+
+<div class="quiz-question" data-question="q3">
+<p>3. Which equipment is commonly used for filtration?</p>
+
+<label><input type="radio" name="q3" value="a"> Filter paper and funnel</label>
+<label><input type="radio" name="q3" value="b"> Magnet and iron rod</label>
+<label><input type="radio" name="q3" value="c"> Thermometer and flask</label>
+
+<div class="feedback" id="feedback-q3"></div>
+</div>
+
+<div class="quiz-question" data-question="q4">
+<p>4. What is the solid left behind on filter paper called?</p>
+
+<label><input type="radio" name="q4" value="a"> Filtrate</label>
+<label><input type="radio" name="q4" value="b"> Residue</label>
+<label><input type="radio" name="q4" value="c"> Solution</label>
+
+<div class="feedback" id="feedback-q4"></div>
+</div>
+
+<div class="quiz-question" data-question="q5">
+<p>5. Which substance is commonly used for loading?</p>
+
+<label><input type="radio" name="q5" value="a"> Sugar</label>
+<label><input type="radio" name="q5" value="b"> Salt</label>
+<label><input type="radio" name="q5" value="c"> Alum</label>
+
+<div class="feedback" id="feedback-q5"></div>
+</div>
+
+<div class="quiz-question" data-question="q6">
+<p>6. Which process is commonly performed after sedimentation to separate clear water?</p>
+
+<label><input type="radio" name="q6" value="a"> Decantation</label>
+<label><input type="radio" name="q6" value="b"> Loading</label>
+<label><input type="radio" name="q6" value="c"> Evaporation</label>
+
+<div class="feedback" id="feedback-q6"></div>
+</div>
+
+<div class="controls">
+  <button type="button" onclick="checkQuiz()">Submit Answers</button>
+  <button type="button" class="reset" onclick="resetQuiz()">↺ Try Again</button>
+</div>
+
 </form>
 
 <div id="result" aria-live="polite"></div>
@@ -406,45 +808,198 @@ join together into larger, heavier clumps and settle down.
 Made with ❤️ for curious young scientists | Science Cool 6A
 </footer>
 
+
 <script>
-function checkQuiz(){
- const answers={
-  q1:"b",q2:"c",q3:"a",
-  q4:"b",q5:"c",q6:"a"
- };
- let score=0;
- let unanswered=0;
 
- for(let q in answers){
-  const selected=document.querySelector('input[name="'+q+'"]:checked');
-  if(!selected){
-   unanswered++;
-  }else if(selected.value===answers[q]){
-   score++;
+/* ANIMATION CONTROLS */
+
+const animationMessages = {
+  sedimentation: "Watch the heavier particles settle at the bottom.",
+  decantation: "Watch the clear water being poured into another beaker.",
+  filtration: "Watch the water droplets pass through the filter.",
+  loading: "Watch the tiny particles form larger clumps."
+};
+
+function playAnimation(name) {
+  const lab = document.getElementById("lab-" + name);
+  const status = document.getElementById("status-" + name);
+
+  // Restart the animation if Play is clicked again.
+  lab.classList.remove("playing");
+  void lab.offsetWidth;
+  lab.classList.add("playing");
+
+  status.textContent = animationMessages[name];
+}
+
+function resetAnimation(name) {
+  const lab = document.getElementById("lab-" + name);
+  const status = document.getElementById("status-" + name);
+
+  lab.classList.remove("playing");
+
+  // Force the browser to return all animated objects to their starting positions.
+  void lab.offsetWidth;
+
+  status.textContent = "Animation reset. Press Play Animation to watch again.";
+}
+
+
+/* QUIZ ANSWERS AND EXPLANATIONS */
+
+const answers = {
+  q1: {
+    correct: "b",
+    explanation: "Sedimentation is the process in which heavier insoluble particles settle at the bottom of a liquid."
+  },
+
+  q2: {
+    correct: "c",
+    explanation: "During decantation, the clear liquid above the sediment is carefully poured into another container."
+  },
+
+  q3: {
+    correct: "a",
+    explanation: "A funnel and filter paper are commonly used to separate insoluble solids from liquids."
+  },
+
+  q4: {
+    correct: "b",
+    explanation: "The solid that remains on the filter paper is called the residue. The liquid passing through is the filtrate."
+  },
+
+  q5: {
+    correct: "c",
+    explanation: "Alum is commonly used for loading because it helps fine suspended particles join together and settle faster."
+  },
+
+  q6: {
+    correct: "a",
+    explanation: "After sedimentation, the clear liquid can be carefully poured off using decantation."
   }
- }
+};
 
- const result=document.getElementById("result");
+function checkQuiz() {
+  let score = 0;
+  let unanswered = 0;
 
- if(unanswered>0){
-  result.style.color="#b45309";
-  result.textContent="Please answer all six questions before submitting!";
-  return;
- }
+  // First check that every question has an answer.
+  for (const q in answers) {
+    const selected = document.querySelector(
+      'input[name="' + q + '"]:checked'
+    );
 
- let message="";
- if(score===6) message="🌟 Perfect! You are a Separation Superstar!";
- else if(score>=4) message="👏 Great job! You know your science!";
- else if(score>=2) message="👍 Good try! Revise and try again!";
- else message="📚 Keep learning! You can do it!";
+    if (!selected) {
+      unanswered++;
+    }
+  }
 
- result.style.color="#087eaa";
- result.textContent="You scored "+score+" out of 6. "+message;
+  const result = document.getElementById("result");
+
+  if (unanswered > 0) {
+    result.style.display = "block";
+    result.style.background = "#fff3d6";
+    result.style.color = "#854d0e";
+    result.textContent =
+      "Please answer all six questions. You still have " +
+      unanswered + " unanswered question(s).";
+    return;
+  }
+
+  // Check each answer and display individual feedback.
+  for (const q in answers) {
+    const selected = document.querySelector(
+      'input[name="' + q + '"]:checked'
+    );
+
+    const questionBox = document.querySelector(
+      '[data-question="' + q + '"]'
+    );
+
+    const labels = questionBox.querySelectorAll("label");
+    const feedback = document.getElementById("feedback-" + q);
+
+    // Clear old highlighting.
+    labels.forEach(label => {
+      label.classList.remove("correct-answer", "wrong-answer");
+    });
+
+    const correctValue = answers[q].correct;
+    const selectedValue = selected.value;
+
+    // Highlight the correct answer.
+    labels.forEach(label => {
+      const input = label.querySelector("input");
+
+      if (input.value === correctValue) {
+        label.classList.add("correct-answer");
+      }
+
+      if (input.value === selectedValue &&
+          selectedValue !== correctValue) {
+        label.classList.add("wrong-answer");
+      }
+    });
+
+    if (selectedValue === correctValue) {
+      score++;
+
+      feedback.className = "feedback show good";
+      feedback.innerHTML =
+        "✓ <b>Correct!</b> " + answers[q].explanation;
+    } else {
+      feedback.className = "feedback show bad";
+      feedback.innerHTML =
+        "✗ <b>Not quite!</b> The correct answer is highlighted in green. " +
+        answers[q].explanation;
+    }
+  }
+
+  // Display final score.
+  result.style.display = "block";
+
+  if (score === 6) {
+    result.style.background = "#d9f8e5";
+    result.style.color = "#14532d";
+    result.innerHTML =
+      "🌟 Perfect score!<br>You scored 6 out of 6!<br>You are a Science Superstar!";
+  } else if (score >= 4) {
+    result.style.background = "#e3f4ff";
+    result.style.color = "#075985";
+    result.innerHTML =
+      "👏 Great job!<br>You scored " + score +
+      " out of 6.<br>Keep up the good work!";
+  } else {
+    result.style.background = "#fff3d6";
+    result.style.color = "#854d0e";
+    result.innerHTML =
+      "📚 Keep practising!<br>You scored " + score +
+      " out of 6.<br>Read the explanations and try again!";
+  }
+
+  result.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-function resetQuiz(){
- document.getElementById("result").textContent="";
+
+/* RESET QUIZ */
+
+function resetQuiz() {
+  document.getElementById("quizForm").reset();
+
+  document.querySelectorAll(".feedback").forEach(feedback => {
+    feedback.className = "feedback";
+    feedback.textContent = "";
+  });
+
+  document.querySelectorAll(".quiz-question label").forEach(label => {
+    label.classList.remove("correct-answer", "wrong-answer");
+  });
+
+  const result = document.getElementById("result");
+  result.style.display = "none";
+  result.textContent = "";
 }
+
 </script>
 
 </body>
